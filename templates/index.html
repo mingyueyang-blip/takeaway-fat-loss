@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>今天吃什么 · 外卖扭蛋机</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-title-block">
+        <h1 class="title">今天吃什么</h1>
+        <p class="subtitle">✨ 抽一下！干饭不纠结！ ✨</p>
+      </div>
+      <div class="mode-switch">
+        <button type="button" class="mode-btn active" data-mode="diet" aria-pressed="true">减脂模式 🥗</button>
+        <button type="button" class="mode-btn" data-mode="indulge" aria-pressed="false">放纵模式 🍟</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="gacha-area">
+        <img src="{{ url_for('static', filename='img/gacha_machine.png') }}" alt="扭蛋机" class="gacha-machine">
+        <div class="ball-track" id="ballTrack" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/capsule.png') }}" alt="" class="ball" id="ball">
+        </div>
+      </div>
+      <button type="button" class="btn-draw" id="btnDraw">点击抽取</button>
+      <div class="sub-actions">
+        <button type="button" class="btn-secondary" id="btnRecord">记录今日外卖金额</button>
+        <button type="button" class="btn-secondary" id="btnSummary">查看本周总结</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 结果弹窗：模拟 OS 窗口 + 便利贴风格 -->
+  <div class="modal" id="modalResult" role="dialog" aria-labelledby="resultTitle" aria-modal="true" hidden>
+    <div class="modal-backdrop" id="resultBackdrop"></div>
+    <div class="modal-box result-box">
+      <div class="confetti-container" id="confettiContainer"></div>
+      <!-- 模拟系统窗口标题栏 -->
+      <div class="result-window-titlebar">
+        <span class="result-window-dot result-window-dot--red"></span>
+        <span class="result-window-dot result-window-dot--yellow"></span>
+        <span class="result-window-dot result-window-dot--green"></span>
+      </div>
+      <!-- 顶端装饰：破碎扭蛋球 -->
+      <div class="result-capsule-decoration">
+        <img src="{{ url_for('static', filename='img/capsule_opened.png') }}" alt="" width="72" height="72">
+      </div>
+      <!-- 主体内容 -->
+      <div class="result-body">
+        <h2 id="resultTitle" class="result-title">今天吃！</h2>
+        <p class="result-name" id="resultName"></p>
+        <p class="result-mode" id="resultMode"></p>
+        <p class="result-calories" id="resultCalories"></p>
+        <hr class="result-divider">
+        <section class="result-section">
+          <h3 class="result-section-title result-section-title--hash" id="resultPairingTitle"># 推荐搭配</h3>
+          <p class="result-pairing" id="resultPairing"></p>
+        </section>
+        <hr class="result-divider">
+        <!-- 注意事项：便利贴卡片 -->
+        <section class="result-section result-notes-wrapper" id="resultSectionNotes">
+          <div class="result-notes-sticky">
+            <div class="result-notes-tape" aria-hidden="true"></div>
+            <h3 class="result-section-title result-section-title--hash" id="resultNotesTitle"># 注意事项</h3>
+            <ol class="result-notes" id="resultNotes"></ol>
+          </div>
+        </section>
+        <div class="result-actions">
+          <button type="button" class="btn-result-outline" id="btnDrawAgain">再抽一次</button>
+          <button type="button" class="btn-result-primary" id="btnEatThis">就吃这个</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 金额记录弹窗 -->
+  <div class="modal" id="modalAmount" role="dialog" aria-labelledby="amountTitle" aria-modal="true" hidden>
+    <div class="modal-backdrop" id="amountBackdrop"></div>
+    <div class="modal-box amount-box">
+      <h2 id="amountTitle" class="modal-title">记录今日外卖金额</h2>
+      <p class="amount-date" id="amountDate"></p>
+      <input type="text" inputmode="decimal" class="amount-input" id="amountInput" placeholder="输入金额" autocomplete="off">
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="btnAmountCancel">取消</button>
+        <button type="button" class="btn-primary" id="btnAmountSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 本周总结弹窗 -->
+  <div class="modal" id="modalSummary" role="dialog" aria-labelledby="summaryTitle" aria-modal="true" hidden>
+    <div class="modal-backdrop" id="summaryBackdrop"></div>
+    <div class="modal-box summary-box">
+      <h2 id="summaryTitle" class="modal-title">本周总结</h2>
+      <div class="summary-section">
+        <h3>整体</h3>
+        <p id="summaryOverall"></p>
+      </div>
+      <div class="summary-section">
+        <h3>工作日（周一至周五）</h3>
+        <p id="summaryWeekday"></p>
+      </div>
+      <div class="summary-section">
+        <h3>周末（周六、周日）</h3>
+        <p id="summaryWeekend"></p>
+      </div>
+      <button type="button" class="btn-primary btn-full" id="btnSummaryClose">关闭</button>
+    </div>
+  </div>
+
+  <!-- 保存成功提示 -->
+  <div class="toast" id="toast" aria-live="polite" hidden>保存成功</div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
